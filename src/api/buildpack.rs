@@ -94,15 +94,21 @@ mod tests {
 #[cfg(test)]
 mod ported_rust_tests {
     use super::*;
-    use crate::exit::ExitCode;
     use crate::LaunchError;
+    use crate::exit::ExitCode;
 
     // Ported from launcher-rust src/api.rs `verify_buildpack_api_supported`.
     // "0.10" is in SUPPORTED_BUILDPACK_APIS -> Ok(Version { major: 0, minor: 10 }).
     #[test]
     fn verify_buildpack_api_supported() {
         let v = verify_buildpack_api("foo", "0.10").unwrap();
-        assert_eq!(v, Version { major: 0, minor: 10 });
+        assert_eq!(
+            v,
+            Version {
+                major: 0,
+                minor: 10
+            }
+        );
     }
 
     // Ported from launcher-rust src/api.rs `verify_buildpack_api_unsupported`.
@@ -162,7 +168,13 @@ mod ported_rust_tests {
     #[test]
     fn verify_buildpack_api_deprecated_allowed() {
         let v = verify_buildpack_api("foo", "0.12").unwrap();
-        assert_eq!(v, Version { major: 0, minor: 12 });
+        assert_eq!(
+            v,
+            Version {
+                major: 0,
+                minor: 12
+            }
+        );
         assert!(!super::super::is_deprecated(&v, DEPRECATED_BUILDPACK_APIS));
     }
 
@@ -200,4 +212,3 @@ mod ported_rust_tests {
         assert_eq!(sel_err.code(), ExitCode::BuildpackApiIncompatible);
     }
 }
-

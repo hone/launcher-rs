@@ -785,7 +785,10 @@ mod ported_rust_tests {
             env.get("PATH").map(String::as_str),
             Some(format!("{}:/usr/bin", bin).as_str())
         );
-        assert_eq!(env.get("LD_LIBRARY_PATH").map(String::as_str), Some(lib.as_str()));
+        assert_eq!(
+            env.get("LD_LIBRARY_PATH").map(String::as_str),
+            Some(lib.as_str())
+        );
     }
 
     // GAP: Go AddRootDir sets the missing subdir's var to the empty string ("");
@@ -853,8 +856,7 @@ mod ported_rust_tests {
     fn evaluate_env_modifier_prepend_path_no_delim_raw_concat() {
         let mut env = LaunchEnv::new(std::iter::empty(), "", "");
         env.set("PATH", "/usr/bin");
-        let got =
-            env.evaluate_env_modifier("PATH", ActionType::Prepend, "/bin".to_string(), None);
+        let got = env.evaluate_env_modifier("PATH", ActionType::Prepend, "/bin".to_string(), None);
         // Go PrependPath-correct: ':' default separator for PATH.
         assert_eq!(got, Some("/bin:/usr/bin".to_string()));
     }

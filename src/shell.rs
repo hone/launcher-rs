@@ -303,4 +303,3 @@ mod ported_rust_tests {
         assert_eq!(p.env.get("A"), Some(&"1".to_string()));
     }
 }
-

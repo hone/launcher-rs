@@ -113,7 +113,13 @@ mod ported_rust_tests {
     #[test]
     fn verify_platform_api_supported() {
         let v = verify_platform_api("0.15").unwrap();
-        assert_eq!(v, Version { major: 0, minor: 15 });
+        assert_eq!(
+            v,
+            Version {
+                major: 0,
+                minor: 15
+            }
+        );
     }
 
     // launcher-rust src/api.rs:332-340 verify_platform_api_unsupported.
@@ -164,7 +170,10 @@ mod ported_rust_tests {
     fn verify_platform_api_unparseable() {
         let err = verify_platform_api("not-a-version").unwrap_err();
         assert_eq!(err, PlatformApiError::Invalid("not-a-version".to_string()));
-        assert_eq!(err.to_string(), "failed to parse platform API 'not-a-version'");
+        assert_eq!(
+            err.to_string(),
+            "failed to parse platform API 'not-a-version'"
+        );
     }
 
     // Pins Go IsSupersetOf / at_least / less_than semantics
@@ -192,7 +201,10 @@ mod ported_rust_tests {
         assert!(!v1_5.is_superset_of(&v2_0));
 
         // at_least matrix (launcher-rust at_least_basic, v = 0.10).
-        let v0_10 = Version { major: 0, minor: 10 };
+        let v0_10 = Version {
+            major: 0,
+            minor: 10,
+        };
         assert!(v0_10.at_least("0.10"));
         assert!(v0_10.at_least("0.9"));
         assert!(!v0_10.at_least("0.11"));
@@ -228,7 +240,10 @@ mod ported_rust_tests {
     #[test]
     fn verify_platform_api_incompat_code_11() {
         let err = verify_platform_api("0.15.0").unwrap_err();
-        assert_eq!(platform_api_exit_code(&err), ExitCode::PlatformApiIncompatible);
+        assert_eq!(
+            platform_api_exit_code(&err),
+            ExitCode::PlatformApiIncompatible
+        );
     }
 
     // GAP: Go's NewVersion regex `^v?(\d+)\.?(\d*)$` rejects any 3+ component
@@ -243,7 +258,10 @@ mod ported_rust_tests {
     fn verify_platform_api_invalid_code_11() {
         let err = verify_platform_api("1.2.3").unwrap_err();
         assert_eq!(err, PlatformApiError::Invalid("1.2.3".to_string()));
-        assert_eq!(platform_api_exit_code(&err), ExitCode::PlatformApiIncompatible);
+        assert_eq!(
+            platform_api_exit_code(&err),
+            ExitCode::PlatformApiIncompatible
+        );
     }
 
     // GAP: Go treats the empty/whitespace platform API as IncompatPlatformAPI
@@ -259,7 +277,10 @@ mod ported_rust_tests {
     #[test]
     fn verify_platform_api_empty_code_11() {
         let err = verify_platform_api("0.15.99").unwrap_err();
-        assert_eq!(platform_api_exit_code(&err), ExitCode::PlatformApiIncompatible);
+        assert_eq!(
+            platform_api_exit_code(&err),
+            ExitCode::PlatformApiIncompatible
+        );
     }
 
     // GAP: launcher-rust's Version::parse mirrors Go's regex
@@ -291,4 +312,3 @@ mod ported_rust_tests {
         }
     }
 }
-

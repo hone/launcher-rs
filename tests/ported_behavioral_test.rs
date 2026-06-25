@@ -76,8 +76,7 @@ fn write_executable(path: &Path, body: &str) {
 }
 
 fn combined(output: &Output) -> String {
-    String::from_utf8_lossy(&output.stdout).to_string()
-        + &String::from_utf8_lossy(&output.stderr)
+    String::from_utf8_lossy(&output.stdout).to_string() + &String::from_utf8_lossy(&output.stderr)
 }
 
 fn stdout_of(output: &Output) -> String {
@@ -200,8 +199,14 @@ id = "bad/bp"
         combined(&output)
     );
     let c = combined(&output);
-    assert!(c.contains("incompatible"), "expected 'incompatible'; got:\n{c}");
-    assert!(c.contains("bad/bp"), "expected buildpack id in error; got:\n{c}");
+    assert!(
+        c.contains("incompatible"),
+        "expected 'incompatible'; got:\n{c}"
+    );
+    assert!(
+        c.contains("bad/bp"),
+        "expected buildpack id in error; got:\n{c}"
+    );
 }
 
 // ===========================================================================
@@ -483,7 +488,9 @@ api = "0.8"
     write_metadata(&layers, metadata);
 
     let mut cmd = base_cmd(&layers, &app);
-    cmd.arg0("web").env("CNB_PLATFORM_API", "0.12").arg("user-arg");
+    cmd.arg0("web")
+        .env("CNB_PLATFORM_API", "0.12")
+        .arg("user-arg");
     let output = cmd.output().expect("spawn launcher");
 
     assert!(
@@ -1040,7 +1047,10 @@ fn working_dir_honored() {
     let work = tmp.path().join("_work");
     fs::create_dir_all(&app).unwrap();
     fs::create_dir_all(&work).unwrap();
-    let canon_work = fs::canonicalize(&work).unwrap().to_string_lossy().into_owned();
+    let canon_work = fs::canonicalize(&work)
+        .unwrap()
+        .to_string_lossy()
+        .into_owned();
 
     let metadata = format!(
         r#"
@@ -1258,7 +1268,9 @@ api = "0.12"
     );
     let stdout = stdout_of(&output);
     assert!(
-        !stdout.lines().any(|l| l.starts_with("CNB_DEPRECATION_MODE=")),
+        !stdout
+            .lines()
+            .any(|l| l.starts_with("CNB_DEPRECATION_MODE=")),
         "CNB_DEPRECATION_MODE must be excluded from child env; got:\n{stdout}"
     );
 }
@@ -1402,8 +1414,7 @@ api = "0.10"
         stderr_of(&output)
     );
     assert!(
-        stdout
-            .contains("Warning: Run with ENTRYPOINT 'web' to invoke the 'web' process type"),
+        stdout.contains("Warning: Run with ENTRYPOINT 'web' to invoke the 'web' process type"),
         "expected entrypoint-suggestion warning on STDOUT (Go-correct); stdout:\n{stdout}\nstderr:\n{}",
         stderr_of(&output)
     );

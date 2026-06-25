@@ -187,7 +187,13 @@ mod ported_rust_tests {
     #[test]
     fn version_parse_two_part() {
         let v = Version::from_str("0.10").unwrap();
-        assert_eq!(v, Version { major: 0, minor: 10 });
+        assert_eq!(
+            v,
+            Version {
+                major: 0,
+                minor: 10
+            }
+        );
     }
 
     // Mirrors launcher-rust src/api.rs:267-271 parse_with_v_prefix.
@@ -210,7 +216,14 @@ mod ported_rust_tests {
     // Go-correct: "{major}.{minor}".
     #[test]
     fn version_display_major_minor() {
-        assert_eq!(Version { major: 0, minor: 15 }.to_string(), "0.15");
+        assert_eq!(
+            Version {
+                major: 0,
+                minor: 15
+            }
+            .to_string(),
+            "0.15"
+        );
         assert_eq!(Version { major: 1, minor: 0 }.to_string(), "1.0");
     }
 
@@ -219,7 +232,10 @@ mod ported_rust_tests {
     // because launcher-rs at_least takes &str.
     #[test]
     fn version_at_least_basic() {
-        let v = Version { major: 0, minor: 10 };
+        let v = Version {
+            major: 0,
+            minor: 10,
+        };
         assert!(v.at_least("0.10"));
         assert!(v.at_least("0.9"));
         assert!(!v.at_least("0.11"));

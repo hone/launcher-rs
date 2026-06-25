@@ -103,7 +103,10 @@ fn shell_no_args_runs() {
     let app = tmp.path().join("_app");
     fs::create_dir_all(&app).unwrap();
     // Script form: command is a verbatim shell script, no args.
-    write_metadata(&layers, &metadata_web(r#""echo script-form-ran""#, "[]", false));
+    write_metadata(
+        &layers,
+        &metadata_web(r#""echo script-form-ran""#, "[]", false),
+    );
 
     let link = symlink_launcher(tmp.path(), "web");
     let output = Command::new(&link)
@@ -146,7 +149,10 @@ fn shell_with_args_expands() {
     let app = tmp.path().join("_app");
     fs::create_dir_all(&app).unwrap();
     // Non-script form: command + one arg => nTokens = 2 (eval echo wrapping).
-    write_metadata(&layers, &metadata_web(r#""echo""#, r#"["expanded-arg"]"#, false));
+    write_metadata(
+        &layers,
+        &metadata_web(r#""echo""#, r#"["expanded-arg"]"#, false),
+    );
 
     let link = symlink_launcher(tmp.path(), "web");
     let output = Command::new(&link)
@@ -194,7 +200,11 @@ fn indirect_shell_profiles_expand_dollar_args() {
     let layer = make_layer(&layers, "my-bp", "test-layer");
     let profile_d = layer.join("profile.d");
     fs::create_dir_all(&profile_d).unwrap();
-    fs::write(profile_d.join("01-bp.sh"), "export BP_ENV=\"sourced-bp-val\"\n").unwrap();
+    fs::write(
+        profile_d.join("01-bp.sh"),
+        "export BP_ENV=\"sourced-bp-val\"\n",
+    )
+    .unwrap();
     fs::write(app.join(".profile"), "export APP_ENV=\"sourced-app-val\"\n").unwrap();
 
     let link = symlink_launcher(tmp.path(), "web");
@@ -240,7 +250,10 @@ fn bash_token_eval_echo_roundtrip() {
     let app = tmp.path().join("_app");
     fs::create_dir_all(&app).unwrap();
     // command=echo, arg="$ROUNDTRIP" => eval echo expands $ROUNDTRIP.
-    write_metadata(&layers, &metadata_web(r#""echo""#, r#"["$ROUNDTRIP"]"#, false));
+    write_metadata(
+        &layers,
+        &metadata_web(r#""echo""#, r#"["$ROUNDTRIP"]"#, false),
+    );
 
     let link = symlink_launcher(tmp.path(), "web");
     let output = Command::new(&link)
@@ -287,7 +300,11 @@ fn profile_d_and_dotprofile_order() {
     let layer = make_layer(&layers, "my-bp", "test-layer");
     let profile_d = layer.join("profile.d");
     fs::create_dir_all(&profile_d).unwrap();
-    fs::write(profile_d.join("00-setup.sh"), "export ORDER=from_profiled\n").unwrap();
+    fs::write(
+        profile_d.join("00-setup.sh"),
+        "export ORDER=from_profiled\n",
+    )
+    .unwrap();
     fs::write(app.join(".profile"), "export ORDER=from_dotprofile\n").unwrap();
 
     let link = symlink_launcher(tmp.path(), "web");
@@ -331,7 +348,10 @@ fn app_profile_sourced() {
     let layers = tmp.path().join("_layers");
     let app = tmp.path().join("_app");
     fs::create_dir_all(&app).unwrap();
-    write_metadata(&layers, &metadata_web(r#""echo""#, r#"["$APP_ONLY"]"#, false));
+    write_metadata(
+        &layers,
+        &metadata_web(r#""echo""#, r#"["$APP_ONLY"]"#, false),
+    );
     fs::write(app.join(".profile"), "export APP_ONLY=from_app_profile\n").unwrap();
 
     let link = symlink_launcher(tmp.path(), "web");
@@ -370,12 +390,19 @@ fn bp_profile_sourced() {
     let layers = tmp.path().join("_layers");
     let app = tmp.path().join("_app");
     fs::create_dir_all(&app).unwrap();
-    write_metadata(&layers, &metadata_web(r#""echo""#, r#"["$BP_ONLY"]"#, false));
+    write_metadata(
+        &layers,
+        &metadata_web(r#""echo""#, r#"["$BP_ONLY"]"#, false),
+    );
 
     let layer = make_layer(&layers, "my-bp", "test-layer");
     let profile_d = layer.join("profile.d");
     fs::create_dir_all(&profile_d).unwrap();
-    fs::write(profile_d.join("01-bp.sh"), "export BP_ONLY=from_bp_profile\n").unwrap();
+    fs::write(
+        profile_d.join("01-bp.sh"),
+        "export BP_ONLY=from_bp_profile\n",
+    )
+    .unwrap();
 
     let link = symlink_launcher(tmp.path(), "web");
     let output = Command::new(&link)
@@ -457,7 +484,10 @@ fn shell_multiple_args_quoted() {
     let layers = tmp.path().join("_layers");
     let app = tmp.path().join("_app");
     fs::create_dir_all(&app).unwrap();
-    write_metadata(&layers, &metadata_web(r#""echo""#, r#"["alpha", "beta"]"#, false));
+    write_metadata(
+        &layers,
+        &metadata_web(r#""echo""#, r#"["alpha", "beta"]"#, false),
+    );
 
     let link = symlink_launcher(tmp.path(), "web");
     let output = Command::new(&link)
@@ -495,7 +525,10 @@ fn shell_env_var_in_arg_expands() {
     let layers = tmp.path().join("_layers");
     let app = tmp.path().join("_app");
     fs::create_dir_all(&app).unwrap();
-    write_metadata(&layers, &metadata_web(r#""echo""#, r#"["prefix-$MYVAR"]"#, false));
+    write_metadata(
+        &layers,
+        &metadata_web(r#""echo""#, r#"["prefix-$MYVAR"]"#, false),
+    );
 
     let link = symlink_launcher(tmp.path(), "web");
     let output = Command::new(&link)
