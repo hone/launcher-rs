@@ -74,12 +74,6 @@ pub enum ProcessSelectionError {
     /// The specified process type exists but is ineligible for launch because its execution environment restriction does not match the active environment.
     #[error("process type '{name}' is not eligible for execution environment '{exec_env}'")]
     IneligibleProcess { name: String, exec_env: String },
-    /// The default process type defined in the metadata is ineligible for launch because of execution environment restrictions.
-    #[error("Default process is not eligible for execution environment")]
-    IneligibleDefault,
-    /// The specified process type is ineligible for launch based on its execution environment restrictions.
-    #[error("Process type '{name}' is not eligible")]
-    IneligibleProcessSimple { name: String },
     /// The buildpack metadata associated with the resolved process could not be found.
     #[error("Buildpack '{bp_id}' not found in metadata for process '{proc_type}'")]
     BuildpackNotFound { bp_id: String, proc_type: String },
